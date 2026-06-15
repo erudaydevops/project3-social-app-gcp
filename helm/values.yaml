@@ -1,0 +1,15 @@
+userService:
+  replicaCount: 1
+  image: { repository: "asia-south1-docker.pkg.dev/project/repo/user-service", tag: "latest" }
+postService:
+  replicaCount: 1
+  image: { repository: "asia-south1-docker.pkg.dev/project/repo/post-service", tag: "latest" }
+notificationService:
+  replicaCount: 1
+  image: { repository: "asia-south1-docker.pkg.dev/project/repo/notification-service", tag: "latest" }
+apiGateway:
+  replicaCount: 1
+  image: { repository: "asia-south1-docker.pkg.dev/project/repo/api-gateway", tag: "latest" }
+frontend:
+  replicaCount: 1
+  image: { repository: "asia-south1-docker.pkg.dev/project/repo/frontend", tag: "latest" }

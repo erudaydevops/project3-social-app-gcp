@@ -1,0 +1,26 @@
+{{- range $service, $config := .Values }}
+{{- if eq (typeOf $config) "map[string]interface {}" }}
+{{- if hasKey $config "replicaCount" }}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: social-{{ $service }}
+spec:
+  replicas: {{ $config.replicaCount }}
+  selector:
+    matchLabels:
+      app: social-{{ $service }}
+  template:
+    metadata:
+      labels:
+        app: social-{{ $service }}
+    spec:
+      containers:
+      - name: {{ $service }}
+        image: "{{ $config.image.repository }}:{{ $config.image.tag }}"
+        ports:
+        - containerPort: {{ if eq $service "frontend" }}80{{ else if eq $service "apiGateway" }}5000{{ else if eq $service "userService" }}5001{{ else if eq $service "postService" }}5002{{ else }}5003{{ end }}
+{{- end }}
+{{- end }}
+{{- end }}

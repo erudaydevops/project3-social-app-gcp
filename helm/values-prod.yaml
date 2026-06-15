@@ -1,0 +1,5 @@
+userService: { replicaCount: 3 }
+postService: { replicaCount: 3 }
+notificationService: { replicaCount: 3 }
+apiGateway: { replicaCount: 3 }
+frontend: { replicaCount: 3 }
